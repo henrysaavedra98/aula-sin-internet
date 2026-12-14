@@ -1,0 +1,420 @@
+/* Página del estudiante: pantallas pequeñas, botones grandes, buen contraste (WCAG AA).
+   Letra del sistema (nada se descarga) y medidas en rem, para que el estudiante pueda ampliar la letra. */
+
+:root {
+  --acento: #1d5c45; /* verde pizarra: 7,6:1 con blanco */
+  --acento-oscuro: #143f30;
+  --texto: #1a1a1a;
+  --suave: #4a4a4a; /* 8,9:1 sobre blanco */
+  --fondo: #f3f4f1;
+  --hoja: #ffffff;
+  --borde: #8a8f88;
+  --aviso: #8a1c12;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+  font-size: 112.5%; /* 18 px si el teléfono usa 16 */
+  line-height: 1.45;
+  color: var(--texto);
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+main {
+  padding: 1rem;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 0.25rem 0 0.5rem;
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+.cargando {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--suave);
+}
+
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--acento);
+  color: #fff;
+}
+
+.grupo {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.red {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.punto {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #8fe0b8;
+  border: 2px solid #fff;
+}
+
+.red-reconectando .punto,
+.red-sin-red .punto {
+  background: #ffd166;
+}
+
+.hoja {
+  background: var(--hoja);
+  border: 1px solid #d5d8d2;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.ayuda {
+  color: var(--suave);
+}
+
+.aviso {
+  color: var(--aviso);
+  background: #fdecea;
+  border-left: 0.3rem solid var(--aviso);
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.buscar {
+  display: block;
+  margin: 0.75rem 0;
+}
+
+.buscar span {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+input[type='search'] {
+  width: 100%;
+  min-height: 3.2rem;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--borde);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--texto);
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 0.6rem;
+  min-height: 3.4rem;
+  padding: 0.7rem 1rem;
+  width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lista button {
+  text-align: left;
+  background: var(--hoja);
+  color: var(--texto);
+  border: 2px solid #c9cdc6;
+  font-weight: 500;
+}
+
+.lista button:active {
+  background: #e3efe9;
+  border-color: var(--acento);
+}
+
+.botones {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.principal {
+  background: var(--acento);
+  color: #fff;
+  border: 2px solid var(--acento);
+  font-weight: 600;
+}
+
+.principal:active {
+  background: var(--acento-oscuro);
+}
+
+.secundario {
+  background: transparent;
+  color: var(--acento);
+  border: 2px solid var(--acento);
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #f2a900;
+  outline-offset: 2px;
+}
+
+.pasos {
+  padding-left: 1.2rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+.pasos li {
+  margin: 0.4rem 0;
+}
+
+.quien {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--acento);
+}
+
+/* Asistencia */
+.asistencia {
+  border: 2px solid var(--acento);
+}
+.asistencia h1 {
+  margin-top: 0;
+}
+.campo-codigo {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+.campo-codigo span {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.campo-codigo input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 2.2rem;
+  letter-spacing: 0.4em;
+  text-align: center;
+  font-family: ui-monospace, 'Roboto Mono', 'SF Mono', monospace;
+  font-weight: 700;
+  padding: 0.4rem;
+  min-height: 3.6rem;
+  border: 2px solid #6b726a;
+  border-radius: 0.6rem;
+  text-transform: uppercase;
+}
+.campo-codigo input:focus {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+.asistencia.marcada {
+  background: #e7f3ec;
+}
+.asistencia.marca-tarde {
+  background: #fdf3dc;
+  border-color: #8a5a00;
+}
+.asistencia.marca-ausente {
+  background: #fbe9e7;
+  border-color: #a3261b;
+}
+
+/* Preguntas en vivo: colores oscuros para que el texto blanco tenga contraste AA, más forma y letra */
+.pregunta-cabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.etiqueta {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--suave, #555);
+  font-weight: 700;
+}
+.restan {
+  font-weight: 800;
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+}
+.enunciado {
+  font-size: 1.35rem;
+  margin: 0.4rem 0 0.8rem;
+}
+.enunciado-chico {
+  color: var(--suave, #555);
+}
+.imagen-pregunta {
+  max-width: 100%;
+  max-height: 40vh;
+  display: block;
+  margin: 0 auto 0.8rem;
+  border-radius: 0.4rem;
+}
+.opciones-grandes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+.opciones-grandes.n2,
+.opciones-grandes.n3,
+.opciones-grandes.n5 {
+  grid-template-columns: 1fr;
+}
+.opcion-grande {
+  min-height: 4.6rem;
+  border: 3px solid transparent;
+  border-radius: 0.8rem;
+  color: #fff;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.opcion-grande .forma {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.opcion-grande .letra {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 0.3rem;
+  padding: 0 0.35rem;
+}
+.opcion-grande.marcada {
+  border-color: #111;
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+.opcion-grande:focus-visible {
+  outline: 4px solid #111;
+  outline-offset: 2px;
+}
+.c0 { background: #b3261e; }
+.c1 { background: #1a56a8; }
+.c2 { background: #8a5200; }
+.c3 { background: #1d6b3a; }
+.c4 { background: #6a3ba3; }
+.c5 { background: #0f6670; }
+.enviada {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+.resultado.bien {
+  background: #e7f3ec;
+  border: 2px solid #1d6b3a;
+}
+.resultado.mal {
+  background: #fbe9e7;
+  border: 2px solid #a3261b;
+}
+.puntaje {
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+.campo-texto {
+  display: block;
+  margin-bottom: 0.6rem;
+}
+.campo-texto span {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.campo-texto input,
+.campo-texto textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1.15rem;
+  padding: 0.6rem;
+  border: 2px solid #6b726a;
+  border-radius: 0.6rem;
+}
+.quien-chico {
+  color: var(--suave, #555);
+  text-align: center;
+  font-size: 0.95rem;
+}
+.espacio-barra {
+  height: 5.5rem;
+}
+.barra-anonima {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-top: 1px solid #d5d9d3;
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+}
+.botones-barra {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 40rem;
+  margin: 0 auto;
+}
+.botones-barra button {
+  flex: 1;
+  min-height: 3.2rem;
+  font: inherit;
+  font-weight: 700;
+  border-radius: 0.6rem;
+  border: 2px solid var(--acento);
+  background: #fff;
+  color: var(--acento);
+}
+.botones-barra button:disabled {
+  border-color: #b9beb7;
+  color: #6b726a;
+}
+.aviso-barra {
+  margin: 0 auto 0.4rem;
+  max-width: 40rem;
+  text-align: center;
+  font-weight: 600;
+}

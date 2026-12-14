@@ -1,0 +1,42 @@
+name: Algo no funciona
+description: Cuéntenos un error o algo que no funcionó en clase.
+labels: ["error"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. **No escriba nombres reales de estudiantes ni de su institución**, ni adjunte capturas que los muestren.
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: ¿Qué pasó?
+      description: Cuéntelo con sus palabras. ¿Qué esperaba que pasara?
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: ¿Qué hizo antes de que pasara?
+      placeholder: "1. Abrí la clase\n2. Los estudiantes leyeron el QR\n3. ..."
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema de su computadora
+      options: ["Windows 11", "Windows 10", "Linux"]
+    validations:
+      required: true
+  - type: dropdown
+    id: red
+    attributes:
+      label: ¿Cómo se conectaron los estudiantes?
+      options: ["Con la Wi-Fi que creó la computadora", "Con la Wi-Fi de la escuela", "Con un router propio", "No sé"]
+  - type: input
+    id: telefonos
+    attributes:
+      label: Teléfonos de los estudiantes (si el problema fue en un teléfono)
+      placeholder: "Por ejemplo: Android 10 con Chrome, iPhone con iOS 16"
+  - type: input
+    id: version
+    attributes:
+      label: Versión de la app
+      description: Está en «Acerca de».

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Node
+node_modules/
+apps/*/dist/
+
+# Tauri
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/
+
+# Página del estudiante compilada (la genera `npm run build` en apps/estudiante)
+motor/aula_motor/estudiante_web/
+
+# Datos de prueba
+datos-prueba/
+*.db
+*.db-wal
+*.db-shm
+.playwright/
+test-results/

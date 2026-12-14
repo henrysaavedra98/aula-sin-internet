@@ -1,0 +1,25 @@
+name: Una idea o un pedido
+description: Proponga algo que le serviría en su clase.
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Las ideas se conversan antes de programarlas. **No escriba datos reales de estudiantes ni de su institución.**
+  - type: textarea
+    id: necesidad
+    attributes:
+      label: ¿Qué necesita hacer en su clase?
+      description: Describa la situación, no la solución. Por ejemplo «tengo 45 estudiantes y la Wi-Fi se satura».
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: ¿Cómo se imagina que funcionaría?
+  - type: dropdown
+    id: aula
+    attributes:
+      label: Su aula
+      multiple: true
+      options: ["Sin internet", "Internet malo", "Sin Wi-Fi", "Con proyector", "Sin proyector", "Laboratorio de computación"]

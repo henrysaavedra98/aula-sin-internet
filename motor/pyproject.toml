@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aula-motor"
+version = "0.1.0"
+description = "Motor de Aula sin internet: base de datos, servidor del docente y servidor de estudiantes en la red del aula."
+license = "GPL-3.0-only"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.32",
+  "websockets>=13",   # WebSocket para uvicorn (tiempo real con el docente y los teléfonos)
+  "psutil>=6",        # redes de la computadora, para elegir la del aula
+  "segno>=1.6",       # códigos QR en SVG, sin dependencias
+  "openpyxl>=3.1",    # leer las listas de estudiantes en Excel (.xlsx)
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.28"]
+
+[project.scripts]
+aula-motor = "aula_motor.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["aula_motor*"]
+
+[tool.setuptools.package-data]
+aula_motor = ["migraciones/*.sql", "estudiante_web/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

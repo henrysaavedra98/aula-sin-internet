@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "motor-prueba",
+      "runtimeExecutable": "motor/.venv/bin/python",
+      "runtimeArgs": [
+        "-m",
+        "aula_motor",
+        "--data-dir",
+        "datos-prueba",
+        "--port",
+        "8795",
+        "--ejemplo"
+      ],
+      "env": {
+        "AULA_TOKEN": "prueba-aula-token-0123456789abcdef",
+        "PYTHONPATH": "motor",
+        "AULA_RED_DE_PRUEBA": "1"
+      },
+      "port": 8795
+    },
+    {
+      "name": "escritorio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "apps/desktop",
+        "run",
+        "dev"
+      ],
+      "port": 1430
+    }
+  ]
+}
