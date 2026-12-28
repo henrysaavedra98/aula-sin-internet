@@ -16,8 +16,8 @@ jobs:
       matrix:
         python: ["3.12", "3.13", "3.14"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Instalar el motor y las pruebas
@@ -31,8 +31,8 @@ jobs:
     name: Página del estudiante (compilar y peso)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: "Compilar la página y revisar su peso (tope: 60 KB comprimida)"
@@ -46,8 +46,8 @@ jobs:
     name: Escritorio (tipos y compilación)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - name: Revisar los tipos y compilar
@@ -61,7 +61,7 @@ jobs:
     name: Lado Rust del escritorio (cargo check)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Instalar las librerías de sistema que Tauri necesita en Linux
         run: |
           sudo apt-get update
