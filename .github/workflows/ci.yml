@@ -1,0 +1,71 @@
+# Pruebas automáticas de Aula sin internet (los comandos están en AGENTS.md, «Comprobar»).
+# No prueban la Wi-Fi del aula ni Windows con equipos reales: eso se hace a mano (tools/prueba-red).
+
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  motor:
+    name: Motor (pytest)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Instalar el motor y las pruebas
+        working-directory: motor
+        run: python -m pip install -e ".[dev]"
+      - name: Correr las pruebas
+        working-directory: motor
+        run: python -m pytest -q
+
+  estudiante:
+    name: Página del estudiante (compilar y peso)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: "Compilar la página y revisar su peso (tope: 60 KB comprimida)"
+        working-directory: apps/estudiante
+        run: |
+          npm ci
+          npm run build
+          npm run tamano
+
+  escritorio:
+    name: Escritorio (tipos y compilación)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Revisar los tipos y compilar
+        working-directory: apps/desktop
+        run: |
+          npm ci
+          npx tsc --noEmit -p .
+          npx vite build
+
+  tauri:
+    name: Lado Rust del escritorio (cargo check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+      - name: Revisar el código Rust
+        working-directory: apps/desktop/src-tauri
+        run: cargo check
