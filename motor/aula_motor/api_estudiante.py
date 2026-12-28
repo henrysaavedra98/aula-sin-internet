@@ -45,7 +45,7 @@ class Respuesta(BaseModel):
 
 
 class TextoAnonimo(BaseModel):
-    texto: str = Field(max_length=600)
+    texto: str = Field(max_length=280)  # mismo límite que en_vivo.MAX_TEXTO_ANONIMO (RF-3.8)
 
 
 class Codigo(BaseModel):
