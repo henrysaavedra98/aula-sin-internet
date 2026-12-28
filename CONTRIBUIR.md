@@ -20,6 +20,11 @@ computadoras modestas y estudiantes con teléfonos baratos. Todo lo que se agreg
 
 Lo explica [AGENTS.md](AGENTS.md), sección «Cómo se trabaja».
 
+Versiones verificadas (28/12/2026, Linux): el motor con Python 3.14 y las 62 pruebas en verde; la página del
+estudiante y el escritorio con Node 26; el lado Rust con cargo 1.101. El motor pide Python 3.12 o posterior;
+las pruebas automáticas (`.github/workflows/ci.yml`) corren el motor con Python 3.12, 3.13 y 3.14 y las apps
+con Node 22, para probar los extremos.
+
 ## Cómo proponer un cambio
 
 1. Abra un problema que describa qué quiere cambiar y por qué.

@@ -552,6 +552,22 @@ Aceptadas como se proponen al empezar el desarrollo (13/12/2026). Si el autor ca
 | D-12 | Nombres en el código | **Español** (alternativa: inglés como Asistente Docente) (6.3) |
 | D-13 | Intercambio con Asistente Docente | **Archivo `.aula.json`** + agregar su importación en Asistente Docente cuando usted lo diga (sección 7) |
 
+### Marcas [DECIDIR] que quedan en el texto
+
+Estas marcas ya tienen respuesta en la tabla de arriba; se lista aquí para que no queden sueltas. Si el autor
+cambia alguna decisión, se actualiza la marca y la tabla juntas.
+
+| Marca (sección) | Qué pregunta | Respuesta |
+|---|---|---|
+| Sección 1, mínimos de navegador | ¿Hasta qué versión de JavaScript se compila la página del estudiante? | D-4 aceptada: Chrome 80 / Android 8, Safari iOS 14 |
+| R-2, puerto fijo | ¿Qué puerto usa el servidor de estudiantes? | D-5 aceptada: 8800 fijo, 8801–8809 de respaldo |
+| R-4, portal cautivo | ¿La app responde las comprobaciones de internet del teléfono? | D-8 aceptada: más adelante, después de medirlo en teléfonos reales |
+| R-6, firewall de Windows | ¿El instalador pide permisos de administrador? | D-10 aceptada: no; se guía al docente |
+| R-12, versión de JavaScript | ¿A qué se compila Preact (ES2017 propuesto)? | Depende de la marca de la sección 1; con D-4 aceptada queda fijada |
+| 5.1, lista de nombres | ¿Se muestran los nombres a quien entra? | D-11 aceptada: sí, solo con la clase abierta |
+| 6.3, nombres en el código | ¿Español o inglés en tablas y funciones? | D-12 aceptada: español, sin tildes ni ñ |
+| Sección 7, formato de intercambio | ¿Cómo se pasan los datos con Asistente Docente? | D-13 aceptada: archivo `.aula.json` versión 1 |
+
 ---
 
 ## 10. Cómo se prueba
